@@ -1,0 +1,237 @@
+<!-- CÓDIGO HTML (Añadir debajo de la sección de servicios) -->
+<section class="booking-section">
+    <div class="booking-container">
+        
+        <!-- Bloque de Horarios -->
+        <div class="hours-box">
+            <h2>Horarios</h2>
+            <!-- Indicador de estado en tiempo real -->
+            <div class="status-indicator" id="status-badge">
+                <span class="status-dot"></span>
+                <span id="status-text">Cargando estado...</span>
+            </div>
+            
+            <ul class="hours-list">
+                <li><span>Lunes a Viernes</span> <span>10:00 - 21:00</span></li>
+                <li><span>Sábados</span> <span>09:00 - 20:00</span></li>
+                <li><span>Domingos</span> <span>Cerrado</span></li>
+            </ul>
+        </div>
+
+        <!-- Formulario de Reserva -->
+        <div class="booking-form-box">
+            <h2>Reserva tu Turno</h2>
+            <form id="appointment-form" onsubmit="event.preventDefault(); alert('¡Turno reservado con éxito en Amb stylee! Te esperamos.');">
+                <div class="input-group">
+                    <input type="text" required placeholder=" ">
+                    <label>Nombre Completo</label>
+                </div>
+                
+                <div class="input-group">
+                    <input type="tel" required placeholder=" ">
+                    <label>Teléfono / WhatsApp</label>
+                </div>
+
+                <div class="input-group">
+                    <select required>
+                        <option value="" disabled selected hidden></option>
+                        <option value="corte">Corte Amb Stylee</option>
+                        <option value="barba">Arreglo de Barba</option>
+                        <option value="combo">Combo Premium</option>
+                    </select>
+                    <label>Selecciona el Servicio</label>
+                </div>
+
+                <div class="row-inputs">
+                    <div class="input-group">
+                        <input type="date" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="time" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirmar Cita</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- ESTILOS CSS (Añadir dentro de <style>) -->
+<style>
+    .booking-section {
+        padding: 80px 20px;
+        background-color: #0d0d0d;
+    }
+
+    .booking-container {
+        display: flex;
+        max-width: 1100px;
+        margin: 0 auto;
+        gap: 50px;
+        flex-wrap: wrap;
+    }
+
+    .hours-box, .booking-form-box {
+        flex: 1;
+        min-width: 300px;
+        background: #161616;
+        padding: 40px;
+        border-radius: 8px;
+        border: 1px solid #222;
+    }
+
+    .booking-container h2 {
+        font-size: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+        color: #ffffff;
+    }
+
+    /* Indicador de Abierto/Cerrado */
+    .status-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        background: #222;
+    }
+
+    .status-indicator.open { color: #2ecc71; }
+    .status-indicator.open .status-dot { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; }
+    .status-indicator.closed { color: #e74c3c; }
+    .status-indicator.closed .status-dot { background: #e74c3c; box-shadow: 0 0 10px #e74c3c; }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .hours-list {
+        list-style: none;
+    }
+
+    .hours-list li {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #222;
+        color: #a0a0a0;
+    }
+
+    /* Formulario Estilo Premium (Inputs flotantes) */
+    .input-group {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .input-group input, .input-group select {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #333;
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    .input-group select option {
+        background: #161616;
+        color: #fff;
+    }
+
+    .input-group label {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        color: #666;
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+
+    /* Animación del Label al hacer foco */
+    .input-group input:focus ~ label,
+    .input-group input:not(:placeholder-shown) ~ label,
+    .input-group select:focus ~ label,
+    .input-group select:valid ~ label {
+        top: -12px;
+        left: 12px;
+        font-size: 0.8rem;
+        color: #f39c12;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+        border-color: #f39c12;
+    }
+
+    .row-inputs {
+        display: flex;
+        gap: 20px;
+    }
+
+    .row-inputs .input-group {
+        flex: 1;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 15px;
+        background: #f39c12;
+        border: none;
+        color: #0d0d0d;
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-submit:hover {
+        background: #e08e0b;
+        transform: translateY(-2px);
+    }
+</style>
+
+<!-- LÓGICA JAVASCRIPT (Añadir justo antes de </body>) -->
+<script>
+    function checkBarberStatus() {
+        const now = new Date();
+        const day = now.getDay(); // 0 = Domingo, 1 = Lunes, etc.
+        const hour = now.getHours();
+        
+        const badge = document.getElementById('status-badge');
+        const text = document.getElementById('status-text');
+        
+        let isOpen = false;
+        
+        if (day >= 1 && day <= 5) { // Lunes a Viernes
+            if (hour >= 10 && hour < 21) isOpen = true;
+        } else if (day === 6) { // Sábado
+            if (hour >= 9 && hour < 20) isOpen = true;
+        }
+        
+        if (isOpen) {
+            badge.className = "status-indicator open";
+            text.innerText = "Abierto Ahora";
+        } else {
+            badge.className = "status-indicator closed";
+            text.innerText = "Cerrado Ahora";
+        }
+    }
+    
+    // Ejecutar al cargar la página
+    checkBarberStatus();
+</script>
